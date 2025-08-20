@@ -5,6 +5,7 @@ import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import { client } from "@/sanity/client";
 import Link from "next/link";
 import Image from "next/image";
+import ParallaxSection from "@/components/ParallaxSection";
 
 
 const builder = imageUrlBuilder(client);

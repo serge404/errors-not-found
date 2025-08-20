@@ -29,18 +29,29 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
 
-        <div className="relative z-10">
+        {/* Fixed background video */}
+        <main className="relative w-full min-h-screen z-10 overflow-x-hidden">
+        <video
+          className="fixed top-0 left-0 w-full h-full object-cover"
+          src="/crt-static.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+        />
+
+        {/* Dark overlay */}
+        <div className="fixed top-0 left-0 w-full h-full bg-black/50" />
+
+        {/* Content wrapper */}
+        <div className="relative z-10 w-full min-h-screen">
           {children}
           <Analytics />
-
-          <MusicPlayer/>
-          
+          <MusicPlayer />
         </div>
-
-        
+        </main>
 
       </body>
     </html>
   );
 }
-
